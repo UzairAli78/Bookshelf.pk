@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Your cart — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="breadcrumbs"><a href="{% url 'core:home' %}">Home</a> / <span>Cart</span></div>
+    <h1>Your cart</h1>
+
+    {% if cart|length %}
+    <div class="cart-layout mt-3">
+      <div>
+        {% for item in cart %}
+        <div class="cart-item" data-cart-row="{{ item.book.id }}"
+             data-update-url="{% url 'cart:update' item.book.id %}"
+             data-remove-url="{% url 'cart:remove' item.book.id %}">
+          <a href="{{ item.book.get_absolute_url }}">
+            {% if item.book.cover %}
+              <img src="{{ item.book.cover.url }}" alt="{{ item.book.title }}">
+            {% else %}
+              <img src="{% static 'img/placeholder-cover.svg' %}" alt="{{ item.book.title }}">
+            {% endif %}
+          </a>
+          <div>
+            <a href="{{ item.book.get_absolute_url }}"><strong>{{ item.book.title }}</strong></a>
+            <div class="text-muted" style="font-size:.85rem">{{ item.book.author.name }}</div>
+            <div class="text-muted" style="font-size:.85rem">Rs {{ item.unit_price }} each</div>
+            <div class="flex mt-1" style="gap:.75rem">
+              <div class="qty-control">
+                <button type="button" data-qty-step="-1" aria-label="Decrease">−</button>
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" aria-label="Quantity">
+                <button type="button" data-qty-step="1" aria-label="Increase">+</button>
+              </div>
+              <button type="button" class="btn btn--outline btn--sm" data-remove>Remove</button>
+            </div>
+          </div>
+          <div class="price" data-line-total>Rs {{ item.total_price }}</div>
+        </div>
+        {% endfor %}
+        <a href="{% url 'catalog:book_list' %}" class="btn btn--outline mt-3">← Continue shopping</a>
+      </div>
+
+      <aside class="summary-card">
+        <h3>Order summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span data-cart-subtotal>Rs {{ cart.subtotal }}</span></div>
+        <div class="summary-row"><span>Discount</span><span data-cart-discount>Rs {{ cart.discount_amount }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span data-cart-shipping>Rs {{ cart.shipping }}</span></div>
+        <div class="summary-row total"><span>Total</span><span data-cart-total>Rs {{ cart.total }}</span></div>
+
+        <form action="{% url 'cart:promo' %}" method="post" data-promo-form class="flex mt-3" style="gap:.5rem">
+          {% csrf_token %}
+          <input type="text" name="code" placeholder="Promo code" value="{{ cart.promo|default:'' }}" aria-label="Promo code">
+          <button type="submit" class="btn btn--primary">Apply</button>
+        </form>
+        <p class="form-text mt-1">Try <strong>WELCOME10</strong> for 10% off.</p>
+
+        <a href="{% url 'orders:checkout' %}" class="btn btn--accent btn--block mt-3">Proceed to checkout</a>
+      </aside>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+      <h3>Your cart is empty</h3>
+      <p>Browse our catalogue and add a few books to get started.</p>
+      <a href="{% url 'catalog:book_list' %}" class="btn btn--primary">Start shopping</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

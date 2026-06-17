@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Create account — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container auth-wrap">
+    <div class="form-card">
+      <h1>Create your account</h1>
+      <p class="text-muted">Join {{ SITE_NAME }} to track orders and save addresses.</p>
+
+      {% if form.non_field_errors %}<ul class="errorlist">{{ form.non_field_errors }}</ul>{% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <div class="grid-2">
+          <div class="mb-2"><label for="{{ form.first_name.id_for_label }}">First name</label>{{ form.first_name }}{{ form.first_name.errors }}</div>
+          <div class="mb-2"><label for="{{ form.last_name.id_for_label }}">Last name</label>{{ form.last_name }}{{ form.last_name.errors }}</div>
+        </div>
+        <div class="mb-2"><label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}{{ form.username.errors }}</div>
+        <div class="mb-2"><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+        <div class="mb-2"><label for="{{ form.password1.id_for_label }}">Password</label>{{ form.password1 }}{{ form.password1.errors }}
+          {% if form.password1.help_text %}<div class="helptext">{{ form.password1.help_text|safe }}</div>{% endif %}</div>
+        <div class="mb-2"><label for="{{ form.password2.id_for_label }}">Confirm password</label>{{ form.password2 }}{{ form.password2.errors }}</div>
+        <div class="mb-2"><label>{{ form.newsletter_opt_in }} Send me new arrivals &amp; offers</label></div>
+        <button type="submit" class="btn btn--primary btn--block">Create account</button>
+      </form>
+      <p class="text-muted mt-2">Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

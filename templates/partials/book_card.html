@@ -1,0 +1,37 @@
+{% load static %}
+<article class="book-card">
+  <a href="{{ book.get_absolute_url }}" class="book-card__media">
+    <div class="book-card__badges">
+      {% if book.is_on_sale %}<span class="badge badge--sale">-{{ book.discount_percent }}%</span>{% endif %}
+      {% if book.is_new_arrival %}<span class="badge badge--new">New</span>{% endif %}
+      {% if not book.in_stock %}<span class="badge badge--out">Out of stock</span>{% endif %}
+    </div>
+    {% if book.cover %}
+      <img src="{{ book.cover.url }}" alt="Cover of {{ book.title }}" loading="lazy" width="300" height="400">
+    {% else %}
+      <img src="{% static 'img/placeholder-cover.svg' %}" alt="Cover of {{ book.title }}" loading="lazy" width="300" height="400">
+    {% endif %}
+  </a>
+  <div class="book-card__body">
+    <a href="{{ book.get_absolute_url }}"><span class="book-card__title">{{ book.title }}</span></a>
+    <span class="book-card__author">{{ book.author.name }}</span>
+    {% with rating=book.avg_rating count=book.num_reviews %}
+    {% if count %}
+    <span class="book-card__rating">
+      <span class="stars">{% for i in "12345" %}{% if forloop.counter <= rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+      ({{ count }})
+    </span>
+    {% endif %}
+    {% endwith %}
+    <div class="book-card__foot">
+      <span class="price">
+        Rs {{ book.price }}
+        {% if book.is_on_sale %}<span class="compare">Rs {{ book.compare_at_price }}</span>{% endif %}
+      </span>
+      <form method="post" action="{% url 'cart:add' book.id %}" data-add-to-cart>
+        {% csrf_token %}
+        <button type="submit" class="btn btn--accent btn--sm" {% if not book.in_stock %}disabled{% endif %}>Add</button>
+      </form>
+    </div>
+  </div>
+</article>

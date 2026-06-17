@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pod_order.reference }} — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:720px">
+    <div class="breadcrumbs"><a href="{% url 'pod:list' %}">My requests</a> / <span>{{ pod_order.reference }}</span></div>
+    <div class="form-card">
+      <div class="flex-between">
+        <h1>{{ pod_order.title }}</h1>
+        <span class="status-pill">{{ pod_order.get_status_display }}</span>
+      </div>
+      <p class="text-muted">Reference {{ pod_order.reference }} · submitted {{ pod_order.created_at|date:"M j, Y" }}</p>
+
+      <table class="table mt-2">
+        <tr><th>Paper size</th><td>{{ pod_order.get_paper_size_display }}</td></tr>
+        <tr><th>Paper type</th><td>{{ pod_order.get_paper_type_display }}</td></tr>
+        <tr><th>Binding</th><td>{{ pod_order.get_binding_type_display }}</td></tr>
+        <tr><th>Colour</th><td>{% if pod_order.color %}Full colour{% else %}Black &amp; white{% endif %}</td></tr>
+        <tr><th>Quantity</th><td>{{ pod_order.quantity }}</td></tr>
+        <tr><th>File</th><td><a href="{{ pod_order.document.url }}">Download</a></td></tr>
+        <tr><th>Quote</th><td>{% if pod_order.quoted_price %}Rs {{ pod_order.quoted_price }}{% else %}Pending{% endif %}</td></tr>
+      </table>
+
+      {% if pod_order.notes %}<h3 class="mt-2">Notes</h3><p>{{ pod_order.notes }}</p>{% endif %}
+      <a href="{% url 'pod:list' %}" class="btn btn--outline mt-2">Back to requests</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

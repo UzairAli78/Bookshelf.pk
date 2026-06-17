@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /orders/checkout/
+Disallow: /account/
+
+Sitemap: {{ request.scheme }}://{{ request.get_host }}/sitemap.xml

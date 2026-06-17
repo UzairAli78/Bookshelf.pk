@@ -1,0 +1,8 @@
+-r base.txt
+
+# Production WSGI server
+gunicorn==23.0.0
+
+# Static/media to remote storage (ready, off by default)
+django-storages==1.14.4
+boto3==1.35.92

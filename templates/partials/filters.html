@@ -1,0 +1,58 @@
+{% comment %}Filter sidebar. Expects `filters` (request.GET), `categories`,
+`authors`, `binding_choices`. Hidden inputs preserve the active search query.{% endcomment %}
+<form class="filters" method="get" aria-label="Filter books">
+  {% if filters.q %}<input type="hidden" name="q" value="{{ filters.q }}">{% endif %}
+  {% if hide_category %}<input type="hidden" name="category" value="{{ filters.category }}">{% endif %}
+
+  <h3>Price range (Rs)</h3>
+  <div class="filter-group price-range">
+    <input type="number" name="min_price" min="0" placeholder="Min" value="{{ filters.min_price|default:'' }}">
+    <input type="number" name="max_price" min="0" placeholder="Max" value="{{ filters.max_price|default:'' }}">
+  </div>
+
+  {% if not hide_category %}
+  <h3>Category</h3>
+  <div class="filter-group">
+    <select name="category">
+      <option value="">All categories</option>
+      {% for category in categories %}
+      <option value="{{ category.slug }}" {% if filters.category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+
+  {% if not hide_author %}
+  <h3>Author</h3>
+  <div class="filter-group">
+    <select name="author">
+      <option value="">All authors</option>
+      {% for author in authors %}
+      <option value="{{ author.slug }}" {% if filters.author == author.slug %}selected{% endif %}>{{ author.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+
+  <h3>Binding</h3>
+  <div class="filter-group">
+    <select name="binding">
+      <option value="">Any binding</option>
+      {% for value, label in binding_choices %}
+      <option value="{{ value }}" {% if filters.binding == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <h3>Availability</h3>
+  <div class="filter-group">
+    <label>
+      <input type="checkbox" name="availability" value="in_stock" {% if filters.availability == 'in_stock' %}checked{% endif %}>
+      In stock only
+    </label>
+  </div>
+
+  <input type="hidden" name="sort" value="{{ current_sort }}">
+  <button type="submit" class="btn btn--primary btn--block mt-2">Apply filters</button>
+  <a href="?" class="btn btn--outline btn--block mt-1">Reset</a>
+</form>

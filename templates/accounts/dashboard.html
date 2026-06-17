@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}My account — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Hi, {{ user.get_full_name|default:user.username }}</h1>
+    <div class="shop-layout mt-3">
+      {% include "partials/account_nav.html" %}
+      <div>
+        <div class="grid-2">
+          <div class="form-card text-center">
+            <div style="font-size:2rem;font-weight:700;color:var(--color-primary)">{{ recent_orders|length }}</div>
+            <p class="text-muted">Recent orders</p>
+          </div>
+          <div class="form-card text-center">
+            <div style="font-size:2rem;font-weight:700;color:var(--color-primary)">{{ address_count }}</div>
+            <p class="text-muted">Saved addresses</p>
+          </div>
+        </div>
+
+        <h3 class="mt-3">Recent orders</h3>
+        {% if recent_orders %}
+        <table class="table">
+          <thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th><th></th></tr></thead>
+          <tbody>
+            {% for order in recent_orders %}
+            <tr>
+              <td>{{ order.number }}</td>
+              <td>{{ order.created_at|date:"M j, Y" }}</td>
+              <td><span class="status-pill">{{ order.get_status_display }}</span></td>
+              <td>Rs {{ order.total }}</td>
+              <td><a href="{% url 'accounts:order_detail' order.number %}">View</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">You haven't placed any orders yet. <a href="{% url 'catalog:book_list' %}">Start shopping →</a></p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

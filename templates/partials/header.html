@@ -1,0 +1,47 @@
+{% load static %}
+<header class="site-header">
+  <div class="topbar">
+    Free delivery on orders over Rs 3,000 &nbsp;•&nbsp; <a href="{% url 'pod:service' %}">Print-on-Demand now available</a>
+  </div>
+  <div class="container header-main">
+    <a href="{% url 'core:home' %}" class="brand" aria-label="{{ SITE_NAME }} home">
+      <span class="brand-mark">P</span>{{ SITE_NAME }}
+    </a>
+
+    <form class="search-form" action="{% url 'catalog:book_list' %}" method="get" role="search">
+      <input type="search" name="q" placeholder="Search books, authors…"
+             aria-label="Search"
+             data-search-input
+             data-suggest-url="{% url 'catalog:search_suggest' %}"
+             value="{{ request.GET.q|default:'' }}">
+      <div class="search-suggestions" data-search-suggestions></div>
+    </form>
+
+    <nav class="header-actions" aria-label="User">
+      {% if user.is_authenticated %}
+        <a href="{% url 'accounts:dashboard' %}">Account</a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Sign in</a>
+      {% endif %}
+      <a href="{% url 'cart:detail' %}" class="cart-link" aria-label="Cart">
+        Cart
+        <span class="cart-badge" data-cart-count {% if cart|length == 0 %}style="display:none"{% endif %}>{{ cart|length }}</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </nav>
+  </div>
+
+  <div class="container">
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li><a href="{% url 'catalog:book_list' %}">Shop</a></li>
+        {% for category in nav_categories %}
+        <li><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></li>
+        {% endfor %}
+        <li><a href="{% url 'pod:service' %}">Print-on-Demand</a></li>
+        <li><a href="{% url 'pages:contact' %}">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

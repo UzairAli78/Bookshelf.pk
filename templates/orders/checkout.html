@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="breadcrumbs"><a href="{% url 'cart:detail' %}">Cart</a> / <span>Checkout</span></div>
+    <h1>Checkout</h1>
+
+    <form method="post" class="cart-layout mt-3">
+      {% csrf_token %}
+      <div class="form-card">
+        <h3>Shipping details</h3>
+        {% if form.non_field_errors %}<ul class="errorlist">{{ form.non_field_errors }}</ul>{% endif %}
+
+        <div class="mb-2">
+          <label for="{{ form.full_name.id_for_label }}">Full name</label>
+          {{ form.full_name }}{{ form.full_name.errors }}
+        </div>
+        <div class="grid-2">
+          <div class="mb-2"><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+          <div class="mb-2"><label for="{{ form.phone.id_for_label }}">Phone</label>{{ form.phone }}{{ form.phone.errors }}</div>
+        </div>
+        <div class="mb-2"><label for="{{ form.line1.id_for_label }}">Address line 1</label>{{ form.line1 }}{{ form.line1.errors }}</div>
+        <div class="mb-2"><label for="{{ form.line2.id_for_label }}">Address line 2</label>{{ form.line2 }}</div>
+        <div class="grid-2">
+          <div class="mb-2"><label for="{{ form.city.id_for_label }}">City</label>{{ form.city }}{{ form.city.errors }}</div>
+          <div class="mb-2"><label for="{{ form.state.id_for_label }}">State / Province</label>{{ form.state }}</div>
+        </div>
+        <div class="grid-2">
+          <div class="mb-2"><label for="{{ form.postal_code.id_for_label }}">Postal code</label>{{ form.postal_code }}</div>
+          <div class="mb-2"><label for="{{ form.country.id_for_label }}">Country</label>{{ form.country }}</div>
+        </div>
+
+        <h3 class="mt-3">Payment method</h3>
+        <div class="mb-2">{{ form.payment_method }}{{ form.payment_method.errors }}</div>
+        <p class="form-text">Card payments use Stripe test mode. JazzCash/EasyPaisa are placeholders for demo purposes.</p>
+
+        <div class="mb-2"><label for="{{ form.notes.id_for_label }}">Order notes</label>{{ form.notes }}</div>
+      </div>
+
+      <aside class="summary-card">
+        <h3>Order summary</h3>
+        {% for item in cart %}
+        <div class="summary-row">
+          <span>{{ item.quantity }} × {{ item.book.title|truncatechars:24 }}</span>
+          <span>Rs {{ item.total_price }}</span>
+        </div>
+        {% endfor %}
+        <div class="summary-row" style="border-top:1px solid var(--color-border);margin-top:.5rem;padding-top:.5rem"><span>Subtotal</span><span>Rs {{ cart.subtotal }}</span></div>
+        <div class="summary-row"><span>Discount</span><span>Rs {{ cart.discount_amount }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span>Rs {{ cart.shipping }}</span></div>
+        <div class="summary-row total"><span>Total</span><span>Rs {{ cart.total }}</span></div>
+        <button type="submit" class="btn btn--accent btn--block mt-3">Place order</button>
+        <a href="{% url 'cart:detail' %}" class="btn btn--outline btn--block mt-1">Back to cart</a>
+      </aside>
+    </form>
+  </div>
+</section>
+{% endblock %}

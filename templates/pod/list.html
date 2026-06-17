@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}My print requests — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="flex-between">
+      <h1>My print requests</h1>
+      <a href="{% url 'pod:request' %}" class="btn btn--accent">New request</a>
+    </div>
+
+    {% if pod_orders %}
+    <table class="table mt-3">
+      <thead><tr><th>Reference</th><th>Title</th><th>Specs</th><th>Qty</th><th>Status</th><th>Quote</th><th></th></tr></thead>
+      <tbody>
+        {% for order in pod_orders %}
+        <tr>
+          <td>{{ order.reference }}</td>
+          <td>{{ order.title }}</td>
+          <td>{{ order.get_paper_size_display }}, {{ order.get_binding_type_display }}</td>
+          <td>{{ order.quantity }}</td>
+          <td><span class="status-pill">{{ order.get_status_display }}</span></td>
+          <td>{% if order.quoted_price %}Rs {{ order.quoted_price }}{% else %}—{% endif %}</td>
+          <td><a href="{% url 'pod:detail' order.reference %}">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% include "partials/pagination.html" %}
+    {% else %}
+    <div class="empty-state">
+      <h3>No print requests yet</h3>
+      <p>Upload a manuscript to get started.</p>
+      <a href="{% url 'pod:request' %}" class="btn btn--primary">Create a request</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

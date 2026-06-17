@@ -1,0 +1,14 @@
+Hi {{ order.full_name }},
+
+Thank you for shopping with {{ site_name }}!
+
+We've received your order {{ order.number }} placed on {{ order.created_at|date:"F j, Y, g:i a" }}.
+
+Order total: Rs {{ order.total }}
+Payment method: {{ order.get_payment_method_display }}
+
+We'll send another note when your order ships. You can view your order history
+anytime by signing in to your account.
+
+Happy reading,
+The {{ site_name }} team

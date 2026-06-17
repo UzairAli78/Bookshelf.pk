@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Books by {{ author.name }} — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Explore books by {{ author.name }} at {{ SITE_NAME }}.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="{% url 'core:home' %}">Home</a> /
+      <a href="{% url 'catalog:book_list' %}">Shop</a> / <span>{{ author.name }}</span>
+    </div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Author</p>
+        <h2>{{ author.name }}</h2>
+        {% if author.bio %}<p class="text-muted" style="max-width:60ch">{{ author.bio }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      {% include "partials/filters.html" with hide_author=True %}
+      <div>
+        {% include "partials/sort_toolbar.html" %}
+        {% if books %}
+        <div class="book-grid">
+          {% for book in books %}{% include "partials/book_card.html" %}{% endfor %}
+        </div>
+        {% include "partials/pagination.html" %}
+        {% else %}
+        <div class="empty-state"><h3>No books found for this author</h3></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

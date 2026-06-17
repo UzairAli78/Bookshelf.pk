@@ -1,0 +1,49 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="{% url 'core:home' %}" class="brand" style="color:#fff">
+        <span class="brand-mark">P</span>{{ SITE_NAME }}
+      </a>
+      <p style="margin-top:1rem;max-width:34ch;color:#aab3ba">
+        {{ SITE_TAGLINE }} An independent bookshop bringing carefully chosen
+        titles and on-demand printing to readers everywhere.
+      </p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="{% url 'catalog:book_list' %}">All books</a>
+      {% for category in nav_categories %}
+      <a href="{{ category.get_absolute_url }}">{{ category.name }}</a>
+      {% endfor %}
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="{% url 'pod:service' %}">Print-on-Demand</a>
+      <a href="{% url 'pages:page' 'about' %}">About us</a>
+      <a href="{% url 'pages:contact' %}">Contact</a>
+      <a href="{% url 'pages:page' 'faq' %}">FAQ</a>
+    </div>
+    <div>
+      <h4>Account</h4>
+      {% if user.is_authenticated %}
+        <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
+        <a href="{% url 'accounts:order_history' %}">Orders</a>
+        <form method="post" action="{% url 'accounts:logout' %}" style="margin-top:.5rem">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--outline btn--sm" style="color:#fff;border-color:#fff">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Sign in</a>
+        <a href="{% url 'accounts:register' %}">Create account</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      &copy; {% now "Y" %} {{ SITE_NAME }}. All rights reserved. Built with Django.
+      &nbsp;•&nbsp; <a href="{% url 'pages:page' 'privacy' %}" style="display:inline">Privacy</a>
+      &nbsp;•&nbsp; <a href="{% url 'pages:page' 'terms' %}" style="display:inline">Terms</a>
+    </div>
+  </div>
+</footer>

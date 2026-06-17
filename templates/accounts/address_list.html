@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}My addresses — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="flex-between"><h1>My addresses</h1><a href="{% url 'accounts:address_create' %}" class="btn btn--accent">Add address</a></div>
+    <div class="shop-layout mt-3">
+      {% include "partials/account_nav.html" %}
+      <div>
+        {% if addresses %}
+        <div class="grid-2">
+          {% for address in addresses %}
+          <div class="form-card">
+            {% if address.is_default %}<span class="tag">Default</span>{% endif %}
+            <p style="margin:.5rem 0">
+              <strong>{{ address.full_name }}</strong><br>
+              {{ address.line1 }}{% if address.line2 %}, {{ address.line2 }}{% endif %}<br>
+              {{ address.city }}{% if address.state %}, {{ address.state }}{% endif %} {{ address.postal_code }}<br>
+              {{ address.country }}<br>{{ address.phone }}
+            </p>
+            <div class="flex">
+              <a href="{% url 'accounts:address_update' address.pk %}" class="btn btn--outline btn--sm">Edit</a>
+              <a href="{% url 'accounts:address_delete' address.pk %}" class="btn btn--outline btn--sm">Delete</a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state"><h3>No saved addresses</h3><a href="{% url 'accounts:address_create' %}" class="btn btn--primary">Add your first address</a></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

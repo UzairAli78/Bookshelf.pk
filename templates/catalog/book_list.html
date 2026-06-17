@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Shop all books — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Browse the full {{ SITE_NAME }} catalogue. Filter by category, author, price and availability.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="{% url 'core:home' %}">Home</a> / <span>Shop</span>
+    </div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Catalogue</p>
+        <h2>{% if filters.q %}Results for “{{ filters.q }}”{% else %}All books{% endif %}</h2>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      {% include "partials/filters.html" %}
+
+      <div>
+        {% include "partials/sort_toolbar.html" %}
+
+        {% if books %}
+        <div class="book-grid">
+          {% for book in books %}{% include "partials/book_card.html" %}{% endfor %}
+        </div>
+        {% include "partials/pagination.html" %}
+        {% else %}
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <h3>No books match your filters</h3>
+          <p>Try widening your price range or clearing filters.</p>
+          <a href="{% url 'catalog:book_list' %}" class="btn btn--primary">Clear filters</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

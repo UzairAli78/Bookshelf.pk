@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ SITE_NAME }} — {{ SITE_TAGLINE }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <p class="eyebrow" style="color:#f3c9b9">Independent online bookshop</p>
+      <h1>Find your next favourite read at {{ SITE_NAME }}</h1>
+      <p>Curated fiction, business, self-help and academic titles — plus our
+         print-on-demand service for your own manuscripts. Delivered to your door.</p>
+      <div class="hero-actions">
+        <a href="{% url 'catalog:book_list' %}" class="btn btn--accent">Browse the shop</a>
+        <a href="{% url 'pod:service' %}" class="btn btn--light">Print your book</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      {% for book in featured_books|slice:":6" %}
+        {% if book.cover %}
+          <img class="book-cover" src="{{ book.cover.url }}" alt="">
+        {% else %}
+          <img class="book-cover" src="{% static 'img/placeholder-cover.svg' %}" alt="">
+        {% endif %}
+      {% empty %}
+        {% for i in "123456" %}<img class="book-cover" src="{% static 'img/placeholder-cover.svg' %}" alt="">{% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if featured_categories %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Browse</p><h2>Shop by category</h2></div>
+      <a href="{% url 'catalog:book_list' %}" class="btn btn--outline btn--sm">View all</a>
+    </div>
+    <div class="category-grid">
+      {% for category in featured_categories %}
+      <a href="{{ category.get_absolute_url }}" class="category-tile">
+        {{ category.name }}
+        <span class="count">{{ category.books.count }} title{{ category.books.count|pluralize }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Hand-picked</p><h2>Featured books</h2></div>
+      <a href="{% url 'catalog:book_list' %}" class="btn btn--outline btn--sm">See more</a>
+    </div>
+    {% if featured_books %}
+    <div class="book-grid">
+      {% for book in featured_books %}{% include "partials/book_card.html" %}{% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">No books yet. Run the seed command to add sample data.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if bestsellers %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">Reader favourites</p><h2>Bestsellers</h2></div></div>
+    <div class="book-grid">
+      {% for book in bestsellers %}{% include "partials/book_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="pod-hero">
+      <p class="eyebrow" style="color:#f3c9b9">New service</p>
+      <h1>Print your own book, on demand</h1>
+      <p style="max-width:52ch;margin:1rem auto 1.75rem;color:rgba(255,255,255,0.9)">
+        Upload your manuscript, choose paper, binding and quantity, and we'll print
+        and deliver professional copies — no minimum order.
+      </p>
+      <a href="{% url 'pod:service' %}" class="btn btn--accent">Learn more</a>
+    </div>
+  </div>
+</section>
+
+{% if new_arrivals %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">Fresh off the press</p><h2>New arrivals</h2></div></div>
+    <div class="book-grid">
+      {% for book in new_arrivals %}{% include "partials/book_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="newsletter">
+      <div>
+        <h2>Stay in the loop</h2>
+        <p style="color:rgba(255,255,255,0.85);margin:0">New arrivals, reading lists and offers — straight to your inbox.</p>
+      </div>
+      <form action="{% url 'pages:newsletter' %}" method="post" data-newsletter-form>
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+        <button type="submit" class="btn btn--accent">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

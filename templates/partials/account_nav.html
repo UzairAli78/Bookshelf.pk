@@ -1,0 +1,15 @@
+{% load static %}
+<aside class="form-card" style="padding:1rem">
+  <nav aria-label="Account">
+    <a href="{% url 'accounts:dashboard' %}" class="main-nav-link" style="display:block;padding:.5rem .25rem">Dashboard</a>
+    <a href="{% url 'accounts:order_history' %}" style="display:block;padding:.5rem .25rem">My orders</a>
+    <a href="{% url 'pod:list' %}" style="display:block;padding:.5rem .25rem">Print requests</a>
+    <a href="{% url 'accounts:address_list' %}" style="display:block;padding:.5rem .25rem">Addresses</a>
+    <a href="{% url 'accounts:profile' %}" style="display:block;padding:.5rem .25rem">Profile</a>
+    <a href="{% url 'accounts:password_change' %}" style="display:block;padding:.5rem .25rem">Change password</a>
+    <form method="post" action="{% url 'accounts:logout' %}" style="margin-top:.5rem">
+      {% csrf_token %}
+      <button type="submit" class="btn btn--outline btn--sm btn--block">Sign out</button>
+    </form>
+  </nav>
+</aside>

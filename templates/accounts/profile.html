@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>My profile</h1>
+    <div class="shop-layout mt-3">
+      {% include "partials/account_nav.html" %}
+      <div>
+        <form method="post" class="form-card" style="max-width:560px">
+          {% csrf_token %}
+          <div class="grid-2">
+            <div class="mb-2"><label for="{{ form.first_name.id_for_label }}">First name</label>{{ form.first_name }}</div>
+            <div class="mb-2"><label for="{{ form.last_name.id_for_label }}">Last name</label>{{ form.last_name }}</div>
+          </div>
+          <div class="mb-2"><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+          <div class="mb-2"><label for="{{ form.phone.id_for_label }}">Phone</label>{{ form.phone }}</div>
+          <div class="mb-2"><label>{{ form.newsletter_opt_in }} Subscribe to the newsletter</label></div>
+          <button type="submit" class="btn btn--primary">Save changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

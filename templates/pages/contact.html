@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Contact us — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Get in touch with the {{ SITE_NAME }} team.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="breadcrumbs"><a href="{% url 'core:home' %}">Home</a> / <span>Contact</span></div>
+    <div class="grid-2" style="align-items:start">
+      <div>
+        <p class="eyebrow">Say hello</p>
+        <h1>Contact {{ SITE_NAME }}</h1>
+        <p class="text-muted">Questions about an order, a book, or our print-on-demand
+          service? Send us a message and we'll get back to you.</p>
+        <ul style="list-style:none;padding:0;line-height:2">
+          <li>📧 hello@pagenest.test</li>
+          <li>📞 +92 300 0000000</li>
+          <li>📍 Karachi, Pakistan</li>
+        </ul>
+      </div>
+
+      <form method="post" class="form-card">
+        {% csrf_token %}
+        {{ form.website }}
+        {% if form.non_field_errors %}<ul class="errorlist">{{ form.non_field_errors }}</ul>{% endif %}
+        <div class="mb-2"><label for="{{ form.name.id_for_label }}">Your name</label>{{ form.name }}{{ form.name.errors }}</div>
+        <div class="mb-2"><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+        <div class="mb-2"><label for="{{ form.subject.id_for_label }}">Subject</label>{{ form.subject }}{{ form.subject.errors }}</div>
+        <div class="mb-2"><label for="{{ form.message.id_for_label }}">Message</label>{{ form.message }}{{ form.message.errors }}</div>
+        <button type="submit" class="btn btn--accent">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

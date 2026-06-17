@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Print-on-Demand — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Upload your manuscript and order professionally printed, bound copies on demand at {{ SITE_NAME }}.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="pod-hero">
+      <p class="eyebrow" style="color:#f3c9b9">Print-on-Demand</p>
+      <h1>Your words, beautifully printed</h1>
+      <p style="max-width:54ch;margin:1rem auto 1.75rem;color:rgba(255,255,255,0.9)">
+        Upload a manuscript, choose your paper, binding and quantity, and we'll
+        print and deliver professional copies — with no minimum order.
+      </p>
+      {% if user.is_authenticated %}
+        <a href="{% url 'pod:request' %}" class="btn btn--accent">Start a print request</a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}?next={% url 'pod:request' %}" class="btn btn--accent">Sign in to start</a>
+      {% endif %}
+    </div>
+
+    <div class="section-head mt-4"><div><p class="eyebrow">How it works</p><h2>Three simple steps</h2></div></div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Upload your file</h3><p class="text-muted">Send us a PDF or Word document of your book or document.</p></div>
+      <div class="step"><div class="num">2</div><h3>Pick your specs</h3><p class="text-muted">Choose paper size, paper type, binding, colour and quantity.</p></div>
+      <div class="step"><div class="num">3</div><h3>We print &amp; deliver</h3><p class="text-muted">We send a quote, print your order and deliver it to your door.</p></div>
+    </div>
+
+    <div class="grid-2 mt-4">
+      <div class="form-card">
+        <h3>Options we offer</h3>
+        <ul>
+          <li>Paper sizes: A4, A5, US Letter, US Legal, custom</li>
+          <li>Paper types: standard, premium, glossy, recycled</li>
+          <li>Binding: perfect bound, spiral, saddle stitch, hardcover</li>
+          <li>Black &amp; white or full colour</li>
+          <li>Any quantity, from a single copy upwards</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <h3>Great for</h3>
+        <ul>
+          <li>Self-published authors &amp; poets</li>
+          <li>Academic theses &amp; dissertations</li>
+          <li>Business reports &amp; proposals</li>
+          <li>Family cookbooks &amp; photo books</li>
+          <li>Course packs &amp; workbooks</li>
+        </ul>
+        {% if user.is_authenticated %}
+          <a href="{% url 'pod:request' %}" class="btn btn--primary mt-2">Request a print</a>
+        {% else %}
+          <a href="{% url 'accounts:register' %}" class="btn btn--primary mt-2">Create an account</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
